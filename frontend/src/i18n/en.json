@@ -1,0 +1,84 @@
+{
+  "appName": "Flex Line",
+  "tagline": "Credit that shows up before a cash gap and repays in step with your sales.",
+  "syntheticNotice": "Synthetic demo data — no real money or Paytm integration.",
+  "languageLabel": "Language",
+  "roles": {
+    "merchant": "Merchant (Ramesh)",
+    "ops": "Ops / Risk Console",
+    "lender": "Lender View"
+  },
+  "tabs": {
+    "home": "Home & Offer",
+    "soundbox": "Soundbox",
+    "slowWeek": "Slow Week",
+    "privacy": "Privacy",
+    "ops": "Ops Console",
+    "lender": "Lender"
+  },
+  "merchant": {
+    "greeting": "Hello, Ramesh Synthetic Kirana",
+    "gapAlertTitle": "Cash gap spotted before Thursday's distributor payment",
+    "gapAlertBody": "Your 14-day sales forecast shows a ₹15,000 shortfall on Thursday. A right-sized offer is ready.",
+    "forecastTitle": "14-Day Sales Forecast",
+    "showTable": "Show data table",
+    "hideTable": "Hide data table",
+    "perDay": "per day",
+    "totalRepay": "Total to repay",
+    "yearlyCost": "yearly cost (APR)",
+    "daysToRepay": "Days to repay",
+    "whyOffer": "Why this offer",
+    "listen": "Listen",
+    "viewKfs": "Read Key Fact Statement",
+    "kfsReadHint": "Please read the Key Fact Statement before accepting.",
+    "acceptOffer": "Accept Offer",
+    "declineOffer": "Decline",
+    "activeLoans": "Your Active Draws",
+    "coolingOff": "24h Cooling-Off",
+    "cancelDraw": "Cancel Draw (Free)",
+    "earlyWarningTitle": "Sales are slower than forecast this week",
+    "earlyWarningBody": "Take a 3-day payment holiday now so you can keep cash for restocking.",
+    "acceptHoliday": "Take 3-Day Holiday"
+  },
+  "soundbox": {
+    "title": "Paytm-Style Soundbox Simulator",
+    "subtitle": "Hear the offer in your language before you tap.",
+    "play": "Play Voice Offer",
+    "stop": "Stop",
+    "speaking": "Speaking..."
+  },
+  "slowWeek": {
+    "title": "Slow Week Comparison",
+    "subtitle": "Same kirana, same slow week. Standard daily deductions vs Flex Line.",
+    "legacyLabel": "Standard Daily Installment",
+    "flexLabel": "Flex Line (Sales-Linked)",
+    "cashSaved": "Extra cash kept for restocking",
+    "pausedDays": "Auto-paused slow days",
+    "belowRestock": "Days below restocking buffer"
+  },
+  "privacy": {
+    "title": "Privacy & Consent Dashboard",
+    "subtitle": "Control what data Flex Line reads. Revoking blocks new reads immediately.",
+    "grant": "Grant Consent",
+    "revoke": "Revoke",
+    "revoked": "Revoked",
+    "active": "Active",
+    "export": "Export My Data",
+    "erase": "Delete My Personal Data",
+    "erasedBanner": "Personal data erased and all active consents revoked."
+  },
+  "ops": {
+    "title": "Ops & Risk Console",
+    "killSwitchBanner": "AI KILL SWITCH ACTIVE — System is serving standard flat fallback offers.",
+    "requestKillSwitch": "Request AI Kill Switch",
+    "approveKillSwitch": "Second Approver: Confirm Kill Switch",
+    "restoreAi": "Restore AI Decisioning",
+    "decisionsTitle": "Recent Credit Decisions",
+    "pilotTitle": "Pilot RCT Simulator (Control vs Flex Line)",
+    "runPilot": "Run 8-Week Simulation"
+  },
+  "lender": {
+    "title": "Lender Partner Read-Only Portfolio",
+    "subtitle": "Aggregate loan book and delinquency status (no merchant PII)."
+  }
+}
