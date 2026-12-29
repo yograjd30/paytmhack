@@ -6,6 +6,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
 COPY pyproject.toml ./
+COPY app ./app
+COPY ml ./ml
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir .
 
