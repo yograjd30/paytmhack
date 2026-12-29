@@ -95,10 +95,11 @@ def create_access_token(
 ) -> str:
     """Create a short-lived signed JWT access token."""
     settings = get_settings()
-    if not settings.jwt_secret_key:
+    minimum_bytes = {"HS256": 32, "HS384": 48, "HS512": 64}.get(settings.jwt_algorithm)
+    if minimum_bytes is None or len(settings.jwt_secret_key.encode("utf-8")) < minimum_bytes:
         raise AppError(
             code="INTERNAL_ERROR",
-            message="JWT secret is not configured.",
+            message="JWT signing configuration is invalid or too weak.",
             status_code=500,
         )
     now = datetime.now(UTC)
@@ -124,10 +125,11 @@ def create_refresh_token(
 ) -> tuple[str, str, datetime]:
     """Create a rotating JWT refresh token and return (token, jti, expires_at)."""
     settings = get_settings()
-    if not settings.jwt_secret_key:
+    minimum_bytes = {"HS256": 32, "HS384": 48, "HS512": 64}.get(settings.jwt_algorithm)
+    if minimum_bytes is None or len(settings.jwt_secret_key.encode("utf-8")) < minimum_bytes:
         raise AppError(
             code="INTERNAL_ERROR",
-            message="JWT secret is not configured.",
+            message="JWT signing configuration is invalid or too weak.",
             status_code=500,
         )
     now = datetime.now(UTC)
@@ -148,10 +150,11 @@ def create_refresh_token(
 def decode_token(token: str, expected_type: str = "access") -> dict[str, Any]:
     """Decode and validate a JWT token, raising AppError(401) on any failure."""
     settings = get_settings()
-    if not settings.jwt_secret_key:
+    minimum_bytes = {"HS256": 32, "HS384": 48, "HS512": 64}.get(settings.jwt_algorithm)
+    if minimum_bytes is None or len(settings.jwt_secret_key.encode("utf-8")) < minimum_bytes:
         raise AppError(
             code="INTERNAL_ERROR",
-            message="JWT secret is not configured.",
+            message="JWT signing configuration is invalid or too weak.",
             status_code=500,
         )
     try:

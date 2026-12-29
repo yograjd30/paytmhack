@@ -12,6 +12,7 @@ from sqlalchemy.pool import StaticPool
 from app.core.config import get_settings
 from app.core.db import Base, get_db
 from app.core.deps import Role
+from app.core.errors import AppError
 from app.core.security import create_access_token, generate_totp_secret
 from app.main import create_app
 from app.modules.audit.models import AuditLog
@@ -381,3 +382,19 @@ def test_privacy_export_and_erase_flow(
     assert profile_after.status_code == 200
     assert profile_after.json()["name"] == "[ERASED]"
     assert profile_after.json()["erased"] is True
+
+
+@pytest.mark.parametrize("algorithm,key_length", [("HS256", 31), ("HS384", 47), ("HS512", 63)])
+def test_token_signing_rejects_weak_keys(
+    monkeypatch: pytest.MonkeyPatch, algorithm: str, key_length: int
+) -> None:
+    monkeypatch.setenv("JWT_ALGORITHM", algorithm)
+    monkeypatch.setenv("JWT_SECRET_KEY", "x" * key_length)
+    get_settings.cache_clear()
+    try:
+        with pytest.raises(AppError, match="invalid or too weak"):
+            create_access_token(
+                user_id="synthetic-user", role="merchant", tenant_id="synthetic", mfa_verified=False
+            )
+    finally:
+        get_settings.cache_clear()
